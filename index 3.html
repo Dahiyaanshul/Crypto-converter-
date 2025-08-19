@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto to Currency Converter</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 40px; background: #f5f5f5; }
+    .container { background: white; padding: 20px; border-radius: 10px; display: inline-block; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    select, input, button { margin: 10px; padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Crypto to Currency Converter</h2>
+    <div>
+      <label>Crypto:</label>
+      <select id="crypto">
+        <option value="bitcoin">Bitcoin (BTC)</option>
+        <option value="ethereum">Ethereum (ETH)</option>
+        <option value="solana">Solana (SOL)</option>
+      </select>
+      <input type="number" id="cryptoAmount" placeholder="Enter amount">
+    </div>
+    <div>
+      <label>Currency:</label>
+      <select id="currency">
+        <option value="usd">USD</option>
+        <option value="inr">INR</option>
+        <option value="aed">AED</option>
+      </select>
+      <input type="number" id="currencyAmount" placeholder="Converted value">
+    </div>
+    <button onclick="convert()">Convert</button>
+    <h3 id="result"></h3>
+  </div>
+
+  <script>
+    async function convert() {
+      let crypto = document.getElementById("crypto").value;
+      let currency = document.getElementById("currency").value;
+      let cryptoAmount = document.getElementById("cryptoAmount").value;
+
+      if (!cryptoAmount) {
+        alert("Enter crypto amount!");
+        return;
+      }
+
+      let url = `https://api.coingecko.com/api/v3/simple/price?ids=${crypto}&vs_currencies=${currency}`;
+      let response = await fetch(url);
+      let data = await response.json();
+
+      let rate = data[crypto][currency];
+      let converted = cryptoAmount * rate;
+
+      document.getElementById("currencyAmount").value = converted.toFixed(2);
+      document.getElementById("result").innerText = `${cryptoAmount} ${crypto.toUpperCase()} = ${converted.toFixed(2)} ${currency.toUpperCase()}`;
+    }
+  </script>
+</body>
+</html>
